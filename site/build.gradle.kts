@@ -232,7 +232,6 @@ object SiteListingGenerator {
             "guides/Debugging.md",
             "guides/CustomFonts.md",
             "guides/SharingDataObjects.md",
-            "guides/ExistingProject.md",
             "guides/ExistingBackend.md",
             "guides/GeneratingCode.md",
             "guides/GitHubWorkflowExport.md",
