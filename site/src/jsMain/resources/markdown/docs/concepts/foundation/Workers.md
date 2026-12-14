@@ -8,12 +8,11 @@ single-threaded, web workers offer a way for you to run potentially expensive co
 slowing it down.
 
 A web worker script is entirely isolated from your main site and has no access to the DOM. The only way to communicate
-between them is via message passing.
+between them is via message passing.[^actor-model]
 
-> [!NOTE]
-> Astute readers may recognize the [actor model](https://en.wikipedia.org/wiki/Actor_model) here, which is an effective
-> way to allow concurrency without worrying about common synchronization issues that plague lock-based
-> approaches.
+[^actor-model]: Astute readers may recognize the [actor model](https://en.wikipedia.org/wiki/Actor_model) here, which is
+an effective way to allow concurrency without worrying about common synchronization issues that plague lock-based
+approaches.
 
 A somewhat forced but easy-to-understand example of a web worker is one that computes the first N prime numbers.
 

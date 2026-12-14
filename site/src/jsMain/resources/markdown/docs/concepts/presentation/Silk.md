@@ -646,7 +646,8 @@ Box(
 )
 ```
 
-Finally, here is a pattern you can use to extract a raw backing element which has some role to play during composition:
+Finally, here is a pattern you can use to extract a raw backing element which has some role to play during
+composition[^two-passes]:
 
 ```kotlin
 var backingElement by remember { mutableStateOf<HTMLElement?>(null) }
@@ -657,10 +658,9 @@ SomeSilkWidget(ref = ref { backingElement = it }) {
 }
 ```
 
-> [!NOTE]
-> Extracting a raw element as above will cause a composition to take two passes -- the first one where the content of
-> your widget will be empty, and a second where it will be populated -- but in general this should be invisible to the
-> user. 
+[^two-passes]: Extracting a raw backing element this way will cause a composition to take two passes -- the first one
+where the content of your widget will be empty, and a second where it will be populated -- but in general this should
+be invisible to the user.
 
 ### `disposableRef`
 
@@ -711,7 +711,8 @@ widgets don't have a `ref` callback, as that's a convenience feature provided by
 You still have a few options in this case.
 
 The official way to retrieve a reference is by using a `ref` block inside an `attrs` block. This version of `ref` is
-actually more similar to Silk's `disposableRef` concept than its `ref` one, as it requires an `onDispose` block:
+actually more similar to Silk's `disposableRef` concept than its `ref` one, as it requires an `onDispose`
+block[^attrs-ref]:
 
 ```kotlin
 Div(attrs = {
@@ -719,8 +720,8 @@ Div(attrs = {
 })
 ```
 
-> [!NOTE]
-> The above snippet was adapted from [the official tutorials](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials/HTML/Using_Effects#ref-in-attrsbuilder).
+[^attrs-ref]: The `attrs` block `ref` example was adapted
+from [the official tutorials](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials/HTML/Using_Effects#ref-in-attrsbuilder).
 
 Unlike Silk's version of `ref`, Compose HTML's version does not accept keys. If you need this behavior and if the
 Compose HTML widget accepts a content block (many of them do), you can call Silk's `registerRefScope` method directly
@@ -787,8 +788,9 @@ val DialogStyle = CssStyle.base {
 }
 ```
 
-You can even provide a default fallback value when first declaring the variable! (This is something we support in
-Kobweb even though it's not part of the CSS spec.)
+You can even provide a default fallback value when first declaring the variable![^default-fallback]
+
+[^default-fallback]: This is something we support in Kobweb even though it's not part of the CSS spec.
 
 The following code example shows when different fallback scopes take effect:
 

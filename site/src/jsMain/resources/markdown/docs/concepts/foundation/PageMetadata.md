@@ -97,14 +97,13 @@ functionality and/or style. These often get hosted on content delivery networks 
 Installation instructions often recommend using them as an easy option -- just add a script tag and stylesheet link to
 your page's `<head>` block, and you're good to go!
 
-Unfortunately, this easy solution may result in a site not being GDPR-compliant. In short, this is because requests made
+Unfortunately, this easy solution may result in a site not being GDPR-compliant.[^gdpr] In short, this is because requests made
 to the CDN involve sharing the user's IP address as part of the transaction, and GDPR does not allow sharing personal
 data without user consent with servers that don't follow European data protection laws.
 
-> [!NOTE]
-> Further discussion about GDPR is far outside the scope of this documentation, but if you're interested, you may want
-> to review links like https://en.wikipedia.org/wiki/Content_delivery_network#Security_and_privacy and find blog posts
-> discussing the topic in more detail.
+[^gdpr]: Further discussion about GDPR is far outside the scope of this documentation, but if you're interested, you may
+want to review links like https://en.wikipedia.org/wiki/Content_delivery_network#Security_and_privacy and find blog posts
+discussing the topic in more detail.
 
 A common way to avoid issues with GDPR compliance is by self-hosting resources yourself. Kobweb aims to make this as
 easy as possible through URL interception, which you can configure in the `index` block.

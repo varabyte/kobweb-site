@@ -119,6 +119,14 @@ val ArticleStyle = CssStyle {
             .whiteSpace(WhiteSpace.Inherit)
     }
 
+    descendants("section.footnotes") {
+        Modifier
+            .margin(top = 2.cssRem)
+            .padding(top = 1.cssRem)
+            .borderTop(1.px, LineStyle.Solid, BorderColorVar.value())
+            .fontSize(90.percent)
+    }
+
     // Use the default color for visited links, otherwise internal links look out of place
     // Many docs site, but not all (e.g. MDN), also do this
     descendants("a:any-link") {

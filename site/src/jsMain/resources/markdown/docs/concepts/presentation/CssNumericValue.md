@@ -114,7 +114,7 @@ fun Modifier.lineHeight(value: CSSLengthOrPercentageNumericValue): Modifier = st
 
 If you are using style variables in your code or writing your own functions that take CSS units as arguments, you might
 be referencing the Compose HTML types. Your code will still work fine, but you are strongly encouraged to migrate them
-to Kobweb's newer set, in order to make your code more flexible about what it can accept:
+to Kobweb's newer set, in order to make your code more flexible about what it can accept[^compose-html-future]:
 
 ```kotlin
 // Not recommended
@@ -127,8 +127,7 @@ val MyFontSizeVar by StyleVariable<CSSLengthNumericValue>
 fun drawArc(arc: CSSAngleNumericValue)
 ```
 
-> [!NOTE]
-> Perhaps in the future, the Compose HTML team might consider updating their type-aliases to use the `CSSNumericValue`
-> type and not the `CSSSizeValue` type. If that happens, we can revert our changes and delete this section. But until
-> then, it's worth understanding why Kobweb introduces its own type-aliases and why you are encouraged to use them
-> instead of the Compose HTML versions.
+[^compose-html-future]: Perhaps in the future, the Compose HTML team might consider updating their type-aliases to use
+the `CSSNumericValue` type and not the `CSSSizeValue` type. If that happens, we can revert our changes and delete this
+section. But until then, it's worth understanding why Kobweb introduces its own type-aliases and why you are encouraged
+to use them instead of the Compose HTML versions.

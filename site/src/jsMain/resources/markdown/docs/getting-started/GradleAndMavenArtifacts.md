@@ -39,7 +39,7 @@ plugin and library artifacts in a separate official snapshot repository (at
 `https://central.sonatype.com/repository/maven-snapshots/`). As a result, you will have to declare this repository
 for both plugin *and* library blocks.
 
-An easy way to enable this is by adding the following block of code:
+An easy way to enable this is by adding the following block of code[^not-idiomatic]:
 
 ```kotlin 14-28 "settings.gradle.kts"
 pluginManagement {
@@ -72,18 +72,17 @@ gradle.settingsEvaluated {
 }
 ```
 
-> [!NOTE]
-> The above code, adding repositories inside the `settingsEvaluated` block, is actually not idiomatic Gradle -- that
-> approach would be to create a settings plugin or just copy/paste the repository declaration in all relevant places --
-> but at the moment we are suggesting this approach for its simplicity:
->
-> 1. If we could have declared `kobwebSnapshots` as a top level method, that would have been an easy option to
->    recommend. However, the `pluginManagement` block is "magic" and you cannot share code with it. This approach lets
->    us at least mimic that kind of solution.
-> 2. Keeping the snapshot declaration logic separated in its own block makes it easy to remove it later if you decide
-     you don't want to keep it anymore.
-> 3. This approach is isolated inside a single file, while a settings plugin would be a lot of work that would require
-     touching several files, which is probably not worth it just for enabling snapshots.
+[^not-idiomatic]: Adding repositories inside the `settingsEvaluated` block is actually not idiomatic Gradle -- that
+approach would be to create a settings plugin or just copy/paste the repository declaration in all relevant places --
+but at the moment we are suggesting this approach for its simplicity:
+
+    1. If we could have declared `kobwebSnapshots` as a top level method, that would have been an easy option to
+       recommend. However, the `pluginManagement` block is "magic" and you cannot share code with it. This approach
+       lets us at least mimic that kind of solution.
+    2. Keeping the snapshot declaration logic separated in its own block makes it easy to remove it later if you decide
+       you don't want to keep it anymore.
+    3. This approach is isolated inside a single file, while a settings plugin would be a lot of work that would
+       require touching several files, which is probably not worth it just for enabling snapshots.
 
 ## Gradle version catalogs
 

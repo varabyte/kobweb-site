@@ -16,7 +16,7 @@ publish it, you'll `kobweb export` a production version.
 Let's take a moment to walk through this process in more detail, in order to demystify it.
 
 If you weren't using Kobweb and were just using Compose HTML directly, you'd be recommended to create an `index.html`
-file that looks like this:
+file that looks like this[^index-html]:
 
 ```html
 <!DOCTYPE html>
@@ -32,9 +32,8 @@ file that looks like this:
 </html>
 ```
 
-> [!NOTE]
-> For example, you can find this exact structure
-> recommended [in the official *Getting Started* instructions](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials/HTML/Getting_Started#6-add-the-indexhtml-file-to-the-resources).
+[^index-html]: You can find this exact structure
+recommended [in the official Compose HTML *Getting Started* instructions](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials/HTML/Getting_Started#6-add-the-indexhtml-file-to-the-resources).
 
 What this does is declare a root `<div>` element whose children will get populated dynamically at runtime. The
 `mysite.js` script at the end of the file contains all the logic needed to generate every single page of your website.
@@ -299,8 +298,10 @@ that is Kobweb snapshotting your pages.
 > [!NOTE]
 > [Webpack](https://webpack.js.org/) is a module bundler, which means it is responsible for collecting all JS and CSS
 > files in your project and combining them. It provides a bunch of configurable functionality, such as dead-code
-> elimination, minification, etc. Kotlin/JS uses it as the solution for generating your web output. (In the future,
-> Kotlin/JS plans to allow projects to switch their bundler, but that isn't available at the time of writing this note.)
+> elimination, minification, etc. Kotlin/JS uses it as the solution for generating your web output.[^bundler]
+
+[^bundler]: In the future, Kotlin/JS plans to allow projects to switch their bundler, but that isn't available at the
+time of writing.
 
 For smaller sites, the export process takes less than a few minutes, and there's not too much you can do to speed it up
 significantly at that point. But for larger sites, the following sections can help dramatically.
@@ -308,13 +309,12 @@ significantly at that point. But for larger sites, the following sections can he
 ### Configuring webpack to be faster
 
 If your site grows over time, you may see your export times increase significantly. A majority of this time is spent in
-Webpack, so we'll tackle that first.
+Webpack, so we'll tackle that first.[^ayfri]
 
-> [!NOTE]
-> The solution provided in this section comes from user [Ayfri](https://github.com/Ayfri), author of
-> [Kore](https://github.com/Ayfri/Kore). He ran into the issue, profiled his export, experimented with different
-> configurations, and reported his experiences to me. For his project, he dropped the time he was spending in Webpack
-> from 10 minutes down to less than 1 minute.
+[^ayfri]: The Webpack configuration solution comes from user [Ayfri](https://github.com/Ayfri), author of
+[Kore](https://github.com/Ayfri/Kore). He ran into the issue, profiled his export, experimented with different
+configurations, and reported his experiences to me. For his project, he dropped the time he was spending in Webpack
+from 10 minutes down to less than 1 minute.
 
 Changing two settings -- concatenation behavior and the minifier -- can drastically reduce the time it takes to
 process your site.

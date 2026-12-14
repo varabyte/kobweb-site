@@ -97,7 +97,7 @@ those sections:
   for a full list of events you can use.
 * ***(B) Java Version:*** Feel free to change the [Java distribution](https://github.com/marketplace/actions/setup-java-jdk#supported-distributions)
   and bump up the Java version to something more recent than what we used here. We are using Java 17 simply because it
-  is the minimum version that the latest version of Gradle requires (at the time of writing this article, at least!)
+  is the minimum version that the latest version of Gradle requires.[^java-version]
 * ***(C) Setup Gradle:*** This action is optional, but I recommend it as it configures a bunch of caching for you.
 * ***(D) Caching the browser:*** `kobweb export` needs to download a browser the first time it is run. This workflow
   sets up a cache that saves it across runs. The cache is tagged with a unique ID tied to the current browser version
@@ -112,6 +112,8 @@ those sections:
   a web server (or some location accessible by your web server) or copy files over into a `gh_pages` repository. Still,
   I've included this here (and set the retention days very low) just so you can verify that the workflow is working for your
   project.
+
+[^java-version]: At the time of writing this article, at least!
 
 For a simple site, the above workflow should take no more than 2 to 3 minutes to run.
 
