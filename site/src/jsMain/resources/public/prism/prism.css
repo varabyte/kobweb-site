@@ -254,6 +254,8 @@ pre[class*="language-"] *::selection {
 /* Toolbar plugin */
 div.code-toolbar {
     position: relative;
+    /* Keeps the toolbar's z-index local to the code block, so it can't draw over popups */
+    isolation: isolate;
 }
 
 div.code-toolbar > .toolbar {

@@ -33,6 +33,7 @@ import com.varabyte.kobweb.silk.style.CssStyle
 import com.varabyte.kobweb.silk.style.breakpoint.Breakpoint
 import com.varabyte.kobweb.silk.style.breakpoint.displayIfAtLeast
 import com.varabyte.kobweb.silk.style.common.SmoothColorTransitionDurationVar
+import com.varabyte.kobweb.silk.style.extendedBy
 import com.varabyte.kobweb.silk.style.selectors.descendants
 import com.varabyte.kobweb.silk.style.toModifier
 import com.varabyte.kobweb.silk.style.vars.color.BorderColorVar
@@ -49,6 +50,7 @@ import com.varabyte.kobweb.site.components.style.siteText
 import com.varabyte.kobweb.site.components.widgets.DynamicToc
 import com.varabyte.kobweb.site.components.widgets.DynamicTocDefaults
 import com.varabyte.kobweb.site.components.widgets.getHeadings
+import com.varabyte.kobweb.site.components.widgets.navigation.FootnotePreview
 import com.varabyte.kobweb.site.model.GITHUB_REPO_BASE
 import com.varabyte.kobweb.site.model.listing.*
 import com.varabyte.kobwebx.markdown.markdown
@@ -56,24 +58,23 @@ import kotlinx.browser.document
 import kotlinx.browser.window
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
+import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLHeadingElement
+import org.w3c.dom.asList
 
 fun RouteInfo.toArticleHandle(): ArticleHandle? {
     return SITE_LISTING.findArticle(path)
 }
 
+/**
+ * Styles for the elements generated from an article's Markdown.
+ *
+ * [ArticleStyle] includes these. They are also separate so they can apply to article content shown elsewhere, such
+ * as in a popup.
+ */
 @CssLayer("component-styles") // Allow variants to override these styles
-val ArticleStyle = CssStyle {
-    base {
-        Modifier
-            .padding(leftRight = 1.cssRem, bottom = 2.cssRem)
-            .siteText(SiteTextSize.NORMAL)
-    }
-    Breakpoint.MD {
-        Modifier.padding(2.cssRem)
-    }
-
+val ArticleContentStyle = CssStyle {
     descendants("ul", "ol", "menu") {
         Modifier
             .listStyle(ListStyleType.Revert)
@@ -119,18 +120,30 @@ val ArticleStyle = CssStyle {
             .whiteSpace(WhiteSpace.Inherit)
     }
 
+    // Use the default color for visited links, otherwise internal links look out of place
+    // Many docs site, but not all (e.g. MDN), also do this
+    descendants("a:any-link") {
+        Modifier.color(LinkVars.DefaultColor.value())
+    }
+}
+
+@CssLayer("component-styles") // Allow variants to override these styles
+val ArticleStyle = ArticleContentStyle.extendedBy {
+    base {
+        Modifier
+            .padding(leftRight = 1.cssRem, bottom = 2.cssRem)
+            .siteText(SiteTextSize.NORMAL)
+    }
+    Breakpoint.MD {
+        Modifier.padding(2.cssRem)
+    }
+
     descendants("section.footnotes") {
         Modifier
             .margin(top = 2.cssRem)
             .padding(top = 1.cssRem)
             .borderTop(1.px, LineStyle.Solid, BorderColorVar.value())
             .fontSize(90.percent)
-    }
-
-    // Use the default color for visited links, otherwise internal links look out of place
-    // Many docs site, but not all (e.g. MDN), also do this
-    descendants("a:any-link") {
-        Modifier.color(LinkVars.DefaultColor.value())
     }
 
     descendants(*((2..6).map { level -> "h$level" }.toTypedArray())) {
@@ -253,6 +266,14 @@ fun DocsLayout(ctx: PageContext, content: @Composable () -> Unit) {
                     }
                 }
                 content()
+
+                var footnoteReferences by remember(ctx.route.path) { mutableStateOf(emptyList<HTMLAnchorElement>()) }
+                // Find footnote references only once elements are added to the DOM
+                registerRefScope(ref(mainElement, ctx.route.path) {
+                    footnoteReferences = mainElement?.querySelectorAll("sup.footnote-ref > a")?.asList().orEmpty()
+                        .unsafeCast<List<HTMLAnchorElement>>()
+                })
+                footnoteReferences.forEach { reference -> key(reference) { FootnotePreview(reference) } }
 
                 if (articleHandle == null) return@Article
 
