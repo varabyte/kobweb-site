@@ -136,9 +136,6 @@ kotlin {
             implementation(libs.kobweb.silk.icons.fa)
             implementation(libs.kobwebx.markdown)
             npm("@docsearch/js", "3.9.0")
-            // SWC has a minifier that is much faster than the webpack default
-            // See: webpack.config.d/optimization.js
-            npmDev("@swc/core", "1.16.1")
         }
     }
 }
