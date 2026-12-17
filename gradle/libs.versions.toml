@@ -1,7 +1,7 @@
 [versions]
 compose-runtime = "1.13.1"
 compose-html = "1.13.0"
-kobweb = "0.26.0-SNAPSHOT"
+kobweb = "0.26.0"
 kotlin = "2.5.0"
 
 [libraries]
