@@ -220,6 +220,7 @@ object SiteListingGenerator {
             "concepts/foundation/Markdown.md",
             "concepts/foundation/Workers.md",
             "concepts/foundation/Redirects.md",
+            "concepts/foundation/Bundlers.md",
 
             "concepts/presentation/Index.md",
             "concepts/presentation/StylingHtmlElements.md",

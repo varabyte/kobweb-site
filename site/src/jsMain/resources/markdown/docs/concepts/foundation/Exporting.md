@@ -300,8 +300,8 @@ that is Kobweb snapshotting your pages.
 > files in your project and combining them. It provides a bunch of configurable functionality, such as dead-code
 > elimination, minification, etc. Kotlin/JS uses it as the solution for generating your web output.[^bundler]
 
-[^bundler]: In the future, Kotlin/JS plans to allow projects to switch their bundler, but that isn't available at the
-time of writing.
+[^bundler]: Webpack is the default, but Kobweb lets you swap in a faster bundler. See
+${DocsLink("Bundlers", "bundlers")} for more information.
 
 For smaller sites, the export process takes less than a few minutes, and there's not too much you can do to speed it up
 significantly at that point. But for larger sites, the following section can help dramatically.
