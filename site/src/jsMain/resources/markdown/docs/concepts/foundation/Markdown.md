@@ -160,6 +160,91 @@ Press ${.components.widgets.ColorButton} to toggle the site's current color.
 > Spaces are not allowed within the curly braces! If you have them there, Markdown skips over the whole thing and leaves
 > it as text.
 
+## Footnotes
+
+Kobweb Markdown supports footnotes out of the box.[^footnote-ex]
+
+[^footnote-ex]: Footnotes look like this.
+
+Using them looks like this:
+
+```markdown
+Kobweb Markdown supports footnotes out of the box.[^footnote-ex]
+
+[^footnote-ex]: Footnotes look like this.
+
+You can continue writing additional text after the footnote definition,
+but on the final page, the definition is moved to the end.
+```
+
+The two parts here are called **footnote references** and **footnote definitions**.
+
+In the final document, the reference will be rendered as a superscript number that links to the definition, and the
+definition will be rendered in a list at the bottom. The definition will be followed by a backreference arrow (↩) that
+links back to the reference.
+
+It is common, as in the example above, to include the definition close to the reference. This way, if you need to edit
+one or the other later, it is much more convenient to do when they are side by side. However, the text will be
+separated for the reader.
+
+> [!CAUTION]
+> A definition that nothing references is dropped from the page entirely.
+
+The final order of the footnotes is based on the order in which the references appear in the document.
+
+> [!NOTE]
+> Footnotes can contain footnotes of their own. These are numbered based on where the outer definition ends up on the
+> page, not where you wrote it.
+
+You can have multiple references to a single footnote throughout your article.
+
+```markdown
+Kotlin[^kotlin] is a modern language that runs on the JVM,
+where it happily interoperates with Java[^java].
+
+Kobweb is a web framework written in Kotlin[^kotlin].
+
+[^kotlin]: https://kotlinlang.org/
+[^java]: https://www.java.com/
+```
+
+In that case, the same superscript number will be used for all related references, and the footnote definition will
+contain one backreference arrow per reference (↩ ↩²).
+
+### Class names
+
+All footnotes appear in a `<section>` element at the end of the document, tagged with the class name `"footnotes"`.
+Every footnote reference is a `<sup>` (superscript) element tagged with the class name `"footnote-ref"`, and every
+backreference link with `"footnote-backref"`.[^footnote-history]
+
+[^footnote-history]: The history of these names reaches all the way back to 2006, when they were introduced in
+[PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/). Several Markdown implementations have carried
+them forward, so we have as well.
+
+These class names give you a great way to style your footnotes in a CssStyle. For example, to add a top border to the
+footnotes section, emulating a simple horizontal line, you can write:
+
+```kotlin
+val MarkdownLayout = CssStyle.base {
+    descendants("section.footnotes") {
+        Modifier
+            .padding(top = 1.cssRem)
+            // Re-use the border color provided by Silk
+            .borderTop(1.px, LineStyle.Solid, BorderColorVar.value())
+    }
+}
+```
+
+Footnote definitions don't get a class name, but you can target them via their `<li>` elements:
+
+```kotlin
+val MarkdownLayout = CssStyle.base {
+    descendants("section.footnotes li") {
+        Modifier.backgroundColor(Colors.Magenta)
+    }
+}
+```
+
 ## Imports
 
 You may wish to add imports to the code generated from your Markdown. Kobweb Markdown supports registering both
