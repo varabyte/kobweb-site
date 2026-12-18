@@ -1,6 +1,8 @@
 import com.varabyte.kobweb.common.text.camelCaseToKebabCase
 import com.varabyte.kobweb.common.text.isSurrounded
 import com.varabyte.kobweb.gradle.application.util.configAsKobwebApplication
+import com.varabyte.kobweb.gradle.core.bundler.WebpackBundlers
+import com.varabyte.kobwebx.gradle.bundlers.esbuild.EsbuildBundlers
 import com.varabyte.kobwebx.gradle.markdown.MarkdownBlock
 import com.varabyte.kobwebx.gradle.markdown.MarkdownEntry
 import com.varabyte.kobwebx.gradle.markdown.ext.kobwebcall.KobwebCall
@@ -14,6 +16,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kobweb.application)
     alias(libs.plugins.kobwebx.markdown)
+    alias(libs.plugins.kobwebx.bundlers.esbuild)
 }
 
 group = "com.varabyte.kobweb.site"
@@ -21,6 +24,10 @@ version = "1.0-SNAPSHOT"
 
 kobweb {
     app {
+        bundlers {
+            dev = EsbuildBundlers.dev
+            prod = WebpackBundlers.prod
+        }
         index {
             head.add {
                 link {
