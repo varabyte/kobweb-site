@@ -5,7 +5,8 @@ imports:
 ---
 
 Kobweb supports CSS variables (also called CSS custom properties), which is a feature where you can store and retrieve
-property values from variables declared within your CSS styles. It does this through a class called `StyleVariable`.
+property values from variables declared within your CSS styles. It does this through a class called
+[`StyleVariable`](https://varabyte.github.io/kobweb/frontend/compose-html-ext/com.varabyte.kobweb.compose.css/-style-variable/index.html).
 
 > [!NOTE]
 > You can find [official documentation for CSS custom properties here](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).

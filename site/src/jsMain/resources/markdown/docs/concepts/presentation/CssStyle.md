@@ -6,7 +6,9 @@ title: CssStyle
 With Silk, you can define a style block. This lets you declare
 ${DocsLink("modifiers", "styling-html-elements#modifier")} that will ultimately get embedded into a CSS stylesheet.
 
-You do this using the `CssStyle` function and putting your modifier in the `base` block:
+You do this using the
+[`CssStyle`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.style/-css-style/index.html)
+function and putting your modifier in the `base` block:
 
 ```kotlin
 val CustomStyle = CssStyle {

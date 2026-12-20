@@ -2,8 +2,10 @@
 description: Supporting light and dark color modes in your site using Silk.
 ---
 
-Silk supports light and dark color modes. You can read the current one via `ColorMode.current`, and any `CssStyle` block
-has a `colorMode` property you can check ${DocsAside("Color-mode aware CSS styles", "css-style#color-mode-aware")}.
+Silk supports light and dark color modes, represented by the
+[`ColorMode`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.theme.colors/-color-mode/index.html)
+enum. You can read the current one via `ColorMode.current`, and any `CssStyle` block has a `colorMode` property you can
+check ${DocsAside("Color-mode aware CSS styles", "css-style#color-mode-aware")}.
 
 ## Palettes
 

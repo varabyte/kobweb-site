@@ -58,7 +58,8 @@ You can define and annotate methods which will generate server endpoints you can
 
 1. Define your method (optionally `suspend`able) in a file somewhere under the `api` package in your `jvmMain` source
    directory.
-1. The method should take exactly one argument, an `ApiContext`.
+1. The method should take exactly one argument, an
+   [`ApiContext`](https://varabyte.github.io/kobweb/backend/kobweb-api/com.varabyte.kobweb.api/-api-context/index.html).
 1. Annotate it with `@Api`
 
 For example, here's a simple method that echoes back an argument passed into it:
@@ -75,6 +76,12 @@ suspend fun echo(ctx: ApiContext) {
     ctx.res.body = bodyOf(msg)
 }
 ```
+
+`ctx.req` is a
+[`Request`](https://varabyte.github.io/kobweb/backend/kobweb-api/com.varabyte.kobweb.api.http/-request/index.html),
+which holds everything about the incoming request, such as its method, params, headers, and body. `ctx.res` is a
+[`Response`](https://varabyte.github.io/kobweb/backend/kobweb-api/com.varabyte.kobweb.api.http/-response/index.html),
+which you fill in to reply, by setting its status code, headers, and body.
 
 After running your project, you can test the endpoint by visiting `mysite.com/api/echo?message=hello`
 
@@ -519,7 +526,9 @@ Like API routes, API streams must be defined under the `api` package in your `jv
 name of the stream will be derived from the file name and path that it is declared in (e.g. `api/lobby/Chat.kt` will
 create a stream named "lobby/chat").
 
-Unlike API routes, API streams are defined as properties, not methods. This is because API streams need to be a bit more
+Unlike API routes, API streams are defined as properties that implement the
+[`ApiStream`](https://varabyte.github.io/kobweb/backend/kobweb-api/com.varabyte.kobweb.api.stream/-api-stream/index.html)
+interface, not as methods. This is because API streams need to be a bit more
 flexible than routes, since streams consist of multiple distinct events: client connection, client messages, and
 client disconnection.
 
@@ -612,7 +621,9 @@ client-server connection!
 
 > [!NOTE]
 > If you need to create an API stream with stricter control around when it actually connects to the server, you can
-> create the `ApiStream` object directly instead of using `rememberApiStream`:
+> create the client-side
+> [`ApiStream`](https://varabyte.github.io/kobweb/frontend/kobweb-core/com.varabyte.kobweb.streams/-api-stream/index.html)
+> object directly instead of using `rememberApiStream`:
 > ```kotlin
 > val echoStream = remember { ApiStream("echo") }
 > val scope = rememberCoroutineScope()

@@ -90,7 +90,9 @@ In my own projects, I tend to use inline styles for really simple layout declara
 
 ## Modifier
 
-Kobweb introduces the `Modifier` class, in order to provide an experience similar to what you find in Jetpack Compose.
+Kobweb introduces the
+[`Modifier`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.ui/-modifier/index.html)
+class, in order to provide an experience similar to what you find in Jetpack Compose.
 (You can read [more about them here](https://developer.android.com/jetpack/compose/modifiers) if you're unfamiliar with
 the concept).
 

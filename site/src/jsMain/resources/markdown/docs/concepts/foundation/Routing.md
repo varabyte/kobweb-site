@@ -119,7 +119,9 @@ With the above package mapping in place, a file that lives at `site/pages/team/v
 
 ## Page context
 
-Every page method has an associated `PageContext`. There are two ways to access it.
+Every page method has an associated
+[`PageContext`](https://varabyte.github.io/kobweb/frontend/kobweb-core/com.varabyte.kobweb.core/-page-context/index.html).
+There are two ways to access it.
 
 First, you can specify a single `PageContext` parameter in your page method, and Kobweb will pass it in:
 

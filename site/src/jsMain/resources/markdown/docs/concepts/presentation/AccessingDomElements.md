@@ -5,8 +5,12 @@ title: Accessing DOM Elements
 
 Occasionally, you may need access to the raw element backing a widget you've just created. Kobweb's
 ${DocsLink("layout widgets", "layout-building-blocks")} (`Box`, `Row`, and `Column`) and all Silk widgets provide an
-optional `ref` parameter for this, which you set using the `ref`, `disposableRef`, or `refScope` helpers described
-below.
+optional `ref` parameter for this, which you set using the
+[`ref`](https://varabyte.github.io/kobweb/frontend/compose-html-ext/com.varabyte.kobweb.compose.dom/ref.html),
+[`disposableRef`](https://varabyte.github.io/kobweb/frontend/compose-html-ext/com.varabyte.kobweb.compose.dom/disposable-ref.html),
+or
+[`refScope`](https://varabyte.github.io/kobweb/frontend/compose-html-ext/com.varabyte.kobweb.compose.dom/ref-scope.html)
+helpers described below.
 
 ```kotlin
 Box(

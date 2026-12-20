@@ -11,8 +11,10 @@ generated from one typed CSS style block with a different one of another type.
 This typed CSS style is called a *component style* because the pattern is effective for (and was in fact designed for)
 defining widget components. It is the standard pattern that Silk uses for every single one of its widgets.
 
-To declare one, you first create a marker interface that implements `ComponentKind` and then specify that as a type for
-your `CssStyle` declaration block. By convention, their names (minus their suffixes) should match.
+To declare one, you first create a marker interface that implements
+[`ComponentKind`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.style/-component-kind/index.html)
+and then specify that as a type for your `CssStyle` declaration block. By convention, their names (minus their
+suffixes) should match.
 
 For example, if Silk didn't provide its own button widget, here's how you would start to define your own:
 
@@ -30,7 +32,11 @@ Notice two points about our interface declaration:
 
 ## Component variants
 
-The power of component styles is they can generate *component variants*, using the `addVariant` method:
+The power of component styles is they can generate *component variants*. A variant is a
+[`CssStyleVariant`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.style/-css-style-variant/index.html),
+typed by the same `ComponentKind` as the style that created it.
+
+Create one using the `addVariant` method:
 
 ```kotlin 3,4
 val ButtonStyle = CssStyle<ButtonKind> { /* ... */ }

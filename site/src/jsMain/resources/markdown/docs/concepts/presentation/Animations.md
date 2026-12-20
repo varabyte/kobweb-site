@@ -26,7 +26,9 @@ div {
 }
 ```
 
-Kobweb lets you define your keyframes in code by using a `Keyframes` block:
+Kobweb lets you define your keyframes in code by using a
+[`Keyframes`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.style.animation/-keyframes/index.html)
+block:
 
 ```kotlin 1,12
 val ShiftRightKeyframes = Keyframes {

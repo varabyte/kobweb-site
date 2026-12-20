@@ -4,8 +4,12 @@ imports:
   - com.varabyte.kobweb.site.components.widgets.docs.demos.layoutbuildingblocks.*
 ---
 
-Kobweb provides three layout widgets, `Box`, `Row`, and `Column`, which let you build up rich layouts without first
-having to learn the details of CSS layout.
+Kobweb provides three layout widgets,
+[`Box`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.foundation.layout/-box.html),
+[`Row`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.foundation.layout/-row.html),
+and
+[`Column`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.foundation.layout/-column.html),
+which let you build up rich layouts without first having to learn the details of CSS layout.
 
 If you've used Jetpack Compose before, they should feel familiar. Behind the scenes, each one renders as a plain `<div>`
 element powered by a few CSS rules, so you can freely mix them with regular Compose HTML elements. Also like Jetpack
@@ -17,9 +21,10 @@ ${DocsAside("Modifier", "styling-html-elements#modifier")}.
 A `Box` stacks its children on top of each other. This is useful for layering content, such as text over an image, or
 for simply positioning a single child within some area.
 
-Use the `contentAlignment` parameter to position the children within the box. It defaults to `Alignment.TopStart`
-(i.e. top-left or top-right, depending on your
-browser's [RTL (Right to Left)](https://developer.mozilla.org/en-US/docs/Glossary/RTL) settings).
+Use the `contentAlignment` parameter, which takes an
+[`Alignment`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.ui/-alignment/index.html)
+value, to position the children within the box. It defaults to `Alignment.TopStart` (i.e. top-left or top-right,
+depending on your browser's [RTL (Right to Left)](https://developer.mozilla.org/en-US/docs/Glossary/RTL) settings).
 
 ```kotlin
 Box(Modifier.size(200.px), contentAlignment = Alignment.Center) {
@@ -59,9 +64,10 @@ the other direction.
 
 ### Arrangement
 
-The arrangement controls how children are distributed along the main axis. For a `Row`, this is
-`horizontalArrangement`, which defaults to `Arrangement.Start`. For a `Column`, it is `verticalArrangement`, which
-defaults to `Arrangement.Top`.
+The arrangement, an
+[`Arrangement`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.foundation.layout/-arrangement/index.html)
+value, controls how children are distributed along the main axis. For a `Row`, this is `horizontalArrangement`, which
+defaults to `Arrangement.Start`. For a `Column`, it is `verticalArrangement`, which defaults to `Arrangement.Top`.
 
 The available arrangements are:
 
@@ -146,7 +152,9 @@ Row(Modifier.fillMaxWidth()) {
 
 ## Spacer
 
-A `Spacer` fills up any remaining space in a `Row` or `Column`. This is a convenient way to push children apart:
+A
+[`Spacer`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.foundation.layout/-spacer.html)
+fills up any remaining space in a `Row` or `Column`. This is a convenient way to push children apart:
 
 ```kotlin
 Row(Modifier.fillMaxWidth()) {

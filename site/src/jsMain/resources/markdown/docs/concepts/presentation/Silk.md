@@ -37,8 +37,9 @@ still being able to wrap them using Silk's styling features.
 
 You can annotate a method with `@InitSilk`, which will be called when your site starts up.
 
-This method must take a single `InitSilkContext` parameter. A context contains various properties that allow
-adjusting Silk defaults. We will cover examples of this in followup articles.
+This method must take a single
+[`InitSilkContext`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.init/-init-silk-context/index.html)
+parameter. A context contains various properties that allow adjusting Silk defaults. We will cover examples of this in followup articles.
 
 ```kotlin
 @InitSilk
