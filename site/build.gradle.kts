@@ -223,11 +223,12 @@ object SiteListingGenerator {
             "concepts/foundation/Bundlers.md",
 
             "concepts/presentation/Index.md",
-            "concepts/presentation/StylingHtmlElements.md",
+            "concepts/presentation/Modifier.md",
             "concepts/presentation/LayoutBuildingBlocks.md",
             "concepts/presentation/AccessingDomElements.md",
             "concepts/presentation/Silk.md",
             "concepts/presentation/CssStyle.md",
+            "concepts/presentation/InlineStylesVsStylesheets.md",
             "concepts/presentation/StyleVariables.md",
             "concepts/presentation/ComponentStyles.md",
             "concepts/presentation/ColorMode.md",

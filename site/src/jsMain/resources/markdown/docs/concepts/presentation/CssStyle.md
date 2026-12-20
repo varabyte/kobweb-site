@@ -3,8 +3,8 @@ description: Declaring CSS style blocks in Kotlin using Silk.
 title: CssStyle
 ---
 
-With Silk, you can define a style block. This lets you declare
-${DocsLink("modifiers", "styling-html-elements#modifier")} that will ultimately get embedded into a CSS stylesheet.
+With Silk, you can define a style block. This lets you declare ${DocsLink("modifiers", "modifier")} that will ultimately
+get embedded into a CSS stylesheet.
 
 You do this using the
 [`CssStyle`](https://varabyte.github.io/kobweb/frontend/silk-foundation/com.varabyte.kobweb.silk.style/-css-style/index.html)

@@ -232,9 +232,9 @@ Box(
 ### (Optional) Refactor into a `CssStyle`
 
 While not strictly necessary, we often encourage sites to refactor their modifier chains into
-${DocsLink("CssStyle", "css-style")} blocks. (You may wish to review the
-${DocsLink("Inline vs. Stylesheet", "styling-html-elements#inline-vs-stylesheet")} section for more information
-behind this recommendation.)
+${DocsLink("CssStyle", "css-style")} blocks. (You may wish to review
+${DocsLink("Inline Styles vs. Stylesheets", "inline-styles-vs-stylesheets")} for more information behind this
+recommendation.)
 
 ```diff-kotlin
 val WobbleKeyframes = Keyframes {

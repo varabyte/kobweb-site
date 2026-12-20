@@ -1,94 +1,6 @@
 ---
-description: The various ways you can declare CSS styles on HTML elements in Kobweb.
-title: Styling HTML Elements
+description: Using Kobweb's Modifier class to style HTML elements, similar to Jetpack Compose.
 ---
-
-## Inline vs. Stylesheet
-
-For those new to web dev, it's worth understanding that there are two ways to set styles on your HTML elements: inline
-and stylesheet.
-
-Inline styles are defined on the element tag itself. In raw HTML, this might look like:
-
-```html
-<div style="background-color:black">
-```
-
-Meanwhile, any given HTML page can reference a list of stylesheets which can define a bunch of styles, where each style
-is tied to a selector (a rule which _selects_ what elements those styles apply to).
-
-A concrete example of a very short stylesheet can help here:
-
-```css
-body {
-  background-color: black;
-  color: magenta
-}
-#title {
-  color: yellow
-}
-```
-
-And you could use that stylesheet to style the following document:
-
-```html
-<body>
-  <!-- Title gets background-color from "body" and foreground color from "#title" -->
-  <div id="title">Yellow on black</div>
-  Magenta on black
-</body>
-```
-
-> [!NOTE]
-> When conflicting styles are present both in a stylesheet and as an inline declaration, the inline styles take
-> precedence.
- 
-We introduce and discuss both ${DocsLink("modifiers", "#modifier")} and
-${DocsLink("CSS style blocks", "css-style")} later. But in general, when you pass modifiers directly as an argument
-into a composable widget, those will result in inline styles, whereas if you use a CSS style block to define your
-styles, those will get embedded into the site's stylesheet:
-
-```kotlin
-// Uses inline styles
-Box(Modifier.color(Colors.Red)) { /* ... */ }
-```
-```kotlin
-// Uses a stylesheet
-val BoxStyle = CssStyle {
-    base { Modifier.color(Colors.Red) }
-}
-Box(BoxStyle.toModifier()) { /* ... */ }
-```
-
-### Stylesheet advantages
-
-There's no hard and fast rule, but in general, when writing HTML / CSS by hand, stylesheets are often preferred over
-inline styles as it better maintains a separation of concerns. That is, the HTML should represent the content of your
-site, while the CSS controls the look and feel.
-
-However! We're not writing HTML / CSS by hand. We're using Compose HTML! Should we even care about this in Kotlin?
-
-As it turns out, there are times when you have to use stylesheets, because without them, you can't define styles for
-advanced behaviors (particularly
-[pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes), [pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements),
-and [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)). For example,
-you can't override the color of visited links without using a stylesheet approach. So it's worth realizing there are
-fundamental differences.
-
-Finally, it can also be much easier debugging your page with browser tools when you lean on stylesheets over inline styles, as it
-makes your DOM tree easier to read when your elements are simple (e.g. `<div class="title">`
-vs. `<div style="color:yellow; background-color:black; font-size: 24px; ...">`).
-
-### Which to use?
-
-As a beginner, or even as an advanced user when prototyping, feel free to use inline modifiers as much as you can,
-pivoting to CSS style blocks if you find yourself needing to use pseudo-classes, pseudo-elements, or media queries. It
-is fairly easy to migrate inline styles over to stylesheets in Kobweb.
-
-In my own projects, I tend to use inline styles for really simple layout declarations (e.g.
-`Row(Modifier.fillMaxWidth())`) and CSS style blocks for complex and/or re-usable widgets.
-
-## Modifier
 
 Kobweb introduces the
 [`Modifier`](https://varabyte.github.io/kobweb/frontend/kobweb-compose/com.varabyte.kobweb.compose.ui/-modifier/index.html)
@@ -133,7 +45,7 @@ would generate HTML equivalent to:
 </div>
 ```
 
-### Chaining
+## Chaining
 
 Like in Jetpack Compose, modifiers can be chained together using the `then` method:
 
@@ -148,7 +60,26 @@ val SIZE_AND_COLOR_MODIFIER = SIZE_MODIFIER.then(COLOR_MODIFIER)
 
 Since modifiers are immutable, you can reuse and combine them fearlessly.
 
-### `toAttrs`
+## Conditional modifiers
+
+To add a modifier only when some condition holds, use `thenIf` (or its opposite, `thenUnless`) instead of breaking up
+your chain:
+
+```kotlin
+Box(
+    Modifier
+        .padding(10.px)
+        .thenIf(isSelected, Modifier.border(2.px, LineStyle.Solid, Colors.Blue))
+)
+```
+
+There's also `thenIfNotNull`, which builds a modifier from a value only when that value isn't null:
+
+```kotlin
+Modifier.thenIfNotNull(highlightColor) { color -> Modifier.backgroundColor(color) }
+```
+
+## `toAttrs`
 
 `Modifier` is a Kobweb concept, but Compose HTML doesn't know anything about it. It works with a concept called
 `AttrsScope` for declaring attributes and styles.
@@ -194,7 +125,7 @@ fun LargeInput(name: String, placeholder: String) {
 }
 ```
 
-### `attrsModifier` and `styleModifier`
+## `attrsModifier` and `styleModifier`
 
 There are a bunch of modifier extensions (and they're growing) provided by Kobweb, like `background`, `color`, and
 `padding` above. But there are also two escape hatches anytime you run into a modifier that's missing:
@@ -233,7 +164,7 @@ Modifier.attrsModifier {
 ```
 but in the above case, you are encouraged to use a `styleModifier` instead for simplicity.
 
-### `attr` and `property`
+## `attr` and `property`
 
 In the occasional (and hopefully rare!) case where Kobweb doesn't provide a modifier and Compose HTML doesn't provide
 the attribute or style support you need, you can use `attrsModifier` plus the `attr` method or `styleModifier` plus the
