@@ -43,8 +43,8 @@ And you could use that stylesheet to style the following document:
 > When conflicting styles are present both in a stylesheet and as an inline declaration, the inline styles take
 > precedence.
  
-We introduce and discuss both modifiers ${DocsAside("Modifier", "#modifier")} and CSS style
-blocks ${DocsAside("CssStyle", "silk#cssstyle")} later. But in general, when you pass modifiers directly as an argument
+We introduce and discuss both ${DocsLink("modifiers", "#modifier")} and
+${DocsLink("CSS style blocks", "css-style")} later. But in general, when you pass modifiers directly as an argument
 into a composable widget, those will result in inline styles, whereas if you use a CSS style block to define your
 styles, those will get embedded into the site's stylesheet:
 

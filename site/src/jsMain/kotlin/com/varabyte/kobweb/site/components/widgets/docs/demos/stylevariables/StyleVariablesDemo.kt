@@ -1,4 +1,4 @@
-package com.varabyte.kobweb.site.components.widgets.docs.silk
+package com.varabyte.kobweb.site.components.widgets.docs.demos.stylevariables
 
 import androidx.compose.runtime.*
 import com.varabyte.kobweb.compose.css.StyleVariable

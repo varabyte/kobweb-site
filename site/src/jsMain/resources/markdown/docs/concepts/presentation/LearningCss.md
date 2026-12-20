@@ -24,8 +24,8 @@ Kobweb offers enough of a layer of abstraction that you can learn CSS in a more 
 First and most importantly, Kobweb gives you a Kotlin-idiomatic type-safe API to CSS properties. This is a major
 improvement over writing CSS in text files which fail silently at runtime.
 
-Next, layout widgets like `Box`, `Column`, and `Row` can get you up and running quickly with rich, complex layouts
-before ever having to understand what a "flex layout" is.
+Next, ${DocsLink("layout widgets", "layout-building-blocks")} like `Box`, `Column`, and `Row` can get you up and running
+quickly with rich, complex layouts before ever having to understand what a "flex layout" is.
 
 Meanwhile, using `CssStyle` can help you break your CSS up into smaller, more manageable
 pieces that live close to the code that actually uses them, allowing your project to avoid a giant, monolithic CSS file.
@@ -196,7 +196,7 @@ Box(
 And finally, search for "CSS
 animations": https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations
 
-You can review the ${DocsLink("animation section", "silk#animations")} for a refresher on how Kobweb supports this
+You can review the ${DocsLink("animations article", "animations")} for a refresher on how Kobweb supports this
 feature, which requires declaring a top-level `Keyframes` block which then gets referenced inside an animation modifier:
 
 ```diff-kotlin
@@ -232,7 +232,7 @@ Box(
 ### (Optional) Refactor into a `CssStyle`
 
 While not strictly necessary, we often encourage sites to refactor their modifier chains into
-${DocsLink("CssStyle", "silk#cssstyle")} blocks. (You may wish to review the
+${DocsLink("CssStyle", "css-style")} blocks. (You may wish to review the
 ${DocsLink("Inline vs. Stylesheet", "styling-html-elements#inline-vs-stylesheet")} section for more information
 behind this recommendation.)
 

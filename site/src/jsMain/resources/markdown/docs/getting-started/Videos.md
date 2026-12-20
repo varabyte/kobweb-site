@@ -26,7 +26,7 @@ framework.
 > concepts that have since been updated.
 >
 > Most significantly, `ComponentStyle` has been renamed to
-> ${DocsLink("CssStyle", "/docs/concepts/presentation/silk#cssstyle")}, because the feature grew beyond just applying to
+> ${DocsLink("CssStyle", "/docs/concepts/presentation/css-style")}, because the feature grew beyond just applying to
 > widgets and is more generally applicable now.
 >
 > So if you see:
