@@ -97,7 +97,7 @@ kotlin { /* ... */ }
 ```
 
 Once this is set up, upon the next Kobweb server run (e.g. via `kobweb run`), if you check the
-logs ${DocsAside("Server logs", "fullstack#server-logs")}, you should see something like this:
+${DocsLink("logs", "fullstack#server-logs")}, you should see something like this:
 
 ```text 2
 [main] INFO  ktor.application - Autoreload is disabled because the development mode is off.

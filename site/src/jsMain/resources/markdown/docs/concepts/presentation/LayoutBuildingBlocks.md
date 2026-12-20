@@ -9,8 +9,8 @@ having to learn the details of CSS layout.
 
 If you've used Jetpack Compose before, they should feel familiar. Behind the scenes, each one renders as a plain `<div>`
 element powered by a few CSS rules, so you can freely mix them with regular Compose HTML elements. Also like Jetpack
-Compose, all of them take a `Modifier` as their first
-parameter ${DocsAside("Modifier", "styling-html-elements#modifier")}.
+Compose, all of them take a `Modifier` as their first parameter
+${DocsAside("Modifier", "styling-html-elements#modifier")}.
 
 ## Box
 

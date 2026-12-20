@@ -81,8 +81,8 @@ Some examples can clarify these rules (and how they behave when combined). Assum
 > [!CAUTION]
 > Despite the flexibility allowed here, you should not be using this feature frequently, if at all. A Kobweb project
 > benefits from the fact that a user can easily associate a URL on your site with a file in your codebase, but this
-> feature allows you to break those assumptions. It is mainly provided to enable dynamic routing
-> ${DocsAside("Dynamic routes", "#dynamic-routes")} or providing a valid URL name that uses characters which aren't
+> feature allows you to break those assumptions. It is mainly provided to enable
+> ${DocsLink("dynamic routing", "#dynamic-routes")} or providing a valid URL name that uses characters which aren't
 > allowed in Kotlin filenames.
 
 ## Package
